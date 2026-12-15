@@ -1,0 +1,27 @@
+{
+  // The game server. Cloudflare reads this file when you import the repository.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wolf-at-the-table",
+  "main": "server/index.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+
+  // ROOMS: one object per game server. VAULT: narrator recordings and saved profiles.
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOMS", "class_name": "GameRoom" },
+      { "name": "VAULT", "class_name": "Vault" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameRoom", "Vault"] }],
+
+  // Records the narrator's lines the first time each one is needed, then keeps the recording.
+  "ai": { "binding": "AI" },
+
+  "vars": {
+    // "*" lets any website use this server. To allow only yours, put its address here,
+    // for example "https://yourname.github.io" (no path, no slash at the end).
+    "ALLOWED_ORIGINS": "*"
+  }
+}
