@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Wolf at the Table</title>
+  <meta name="description" content="A one-night game of secret roles for 3 to 10 friends, played live with voice chat.">
+  <meta name="theme-color" content="#141a35">
+  <meta property="og:title" content="Wolf at the Table">
+  <meta property="og:description" content="One night, one vote, and at least one liar. Pull up a chair.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/GrenzeGotisch-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Grenze-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="vendor/three.min.js">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="tags"></div>
+  <div id="ui"></div>
+  <div id="notices" role="status" aria-live="polite"></div>
+  <div id="link" role="alert" hidden></div>
+  <noscript>This game needs JavaScript.</noscript>
+  <script src="config.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
